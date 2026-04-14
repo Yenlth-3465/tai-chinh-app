@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Quản lý Tài chính Gia đình</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css?v=2">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- JS Modules -->
+  <script src="js/utils.js?v=2" defer></script>
+  <script src="js/auth.js?v=2" defer></script>
+  <script src="js/data.js?v=2" defer></script> <!-- Must load after auth -->
+  <script src="js/dashboard.js?v=2" defer></script>
+  <script src="js/transactions.js?v=2" defer></script>
+  <script src="js/reports.js?v=2" defer></script>
+  <script src="js/budget.js?v=2" defer></script>
+  <script src="js/categories.js?v=2" defer></script>
+  <script src="js/app.js?v=2" defer></script> <!-- Main router loads last -->
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- LOGIN PAGE -->
+  <!-- ============================================ -->
+  <div id="login-page">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="logo-icon">💎</div>
+          <h1>FinanceTracker</h1>
+          <p>Quản lý tài chính gia đình thông minh</p>
+        </div>
+        
+        <form id="login-form">
+          <div class="alert-error" id="login-error">Tên đăng nhập hoặc mật khẩu không đúng</div>
+          
+          <div class="form-group">
+            <label>Tên đăng nhập</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="login-username" class="form-control" placeholder="Nhập tên đăng nhập..." required value="admin">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Mật khẩu</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" class="form-control" placeholder="Nhập mật khẩu..." required value="123456">
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">Đăng nhập</button>
+          
+          <div class="login-hint">
+            Tài khoản demo:<br>
+            <span>admin / 123456</span> hoặc <span>user / 123456</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MAIN APP -->
+  <!-- ============================================ -->
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon">💎</div>
+          <div>
+            <h2>FinanceTracker</h2>
+            <p>Tài chính gia đình</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-user-avatar">👤</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Đang tải...</div>
+          <div class="user-role" id="sidebar-user-role">...</div>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu Chính</div>
+        <button class="nav-item" data-page="dashboard" onclick="APP.navigate('dashboard')">
+          <span class="nav-icon">📊</span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-item" data-page="transactions" onclick="APP.navigate('transactions')">
+          <span class="nav-icon">💸</span>
+          <span>Giao dịch</span>
+        </button>
+        <button class="nav-item" data-page="reports" onclick="APP.navigate('reports')">
+          <span class="nav-icon">📈</span>
+          <span>Báo cáo</span>
+        </button>
+        
+        <div class="nav-section-label" style="margin-top:8px">Quản lý</div>
+        <button class="nav-item" data-page="budget" onclick="APP.navigate('budget')">
+          <span class="nav-icon">💳</span>
+          <span>Ngân sách</span>
+        </button>
+        <button class="nav-item" data-page="categories" onclick="APP.navigate('categories')">
+          <span class="nav-icon">📂</span>
+          <span>Danh mục</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="APP.logout()">
+          <span class="nav-icon">🚪</span>
+          <span>Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:16px">
+          <button class="btn-icon" style="display:none;font-size:20px" id="btn-menu" onclick="APP.toggleSidebar()">☰</button>
+          <div class="topbar-title" id="topbar-title">
+            Dashboard
+            <span id="topbar-subtitle">Tổng quan tài chính</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div style="font-size:13px;color:var(--text-muted);font-weight:500" id="topbar-clock"></div>
+        </div>
+      </header>
+      
+      <!-- Dynamic Page Content content injected by routers -->
+      <div class="page-content" id="page-content"></div>
+    </main>
+  </div>
+
+  <!-- Fix sidebar button for mobile -->
+  <style>
+    @media (max-width: 768px) {
+      #btn-menu { display: flex !important; }
+    }
+  </style>
+</body>
+</html>
